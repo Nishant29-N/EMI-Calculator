@@ -1,82 +1,206 @@
 <!DOCTYPE html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090A12" />
+    <title>EMI Calculator — Loan Planner</title>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EMI Calculator</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://kit.fontawesome.com/bc94aa2890.js" crossorigin="anonymous"></script>
-</head> 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-<body>
-    <div class="container">
-        <div class="row">
-            <!-- Input Box -->
-            <div class="form box">
-
-                <!-- Loan Amount -->
-                <p>Loan Amount (₹)</p>
-                <input type="number" placeholder="Enter Loan Amount" id="amount" min="10000" max="10000000" maxlength="8"
-                    required class="input">
-
-                <!-- Interest Rate -->
-                <p>Interest Rate (%)</p>
-                <input type="number" placeholder="Enter Interest Rate" id="interest" min="1" max="99" maxlength="4" required
-                    class="input" step="0.01">
-
-
-                <!-- Loan Tenure -->
-                <p>Loan Tenure (Yr/Mo)</p>
-                <input type="number" placeholder="Enter Loan Duration" id="loanTenure" min="1" max="360" maxlength="3"
-                    required class="input">
-
-
-                <!-- Tenure Selection Year/Month -->
-                <div class="tenure">
-                    <input type="radio" name="btn" id="year" checked>
-                    <label for="year">Yearly</label>
-
-                    <input type="radio" name="btn" id="month">
-                    <label for="month">Monthly</label>
-                </div>
-
-                <button class="calculate" id="calculate">Calculate</button>
-                <button class="clear" id="clear">Clear</button>
-            </div>
-
-            <!-- Output Box -->
-            <div class="box output">
-                <p>EMI</p>
-                <div class="outputFinal" id="emi"></div>
-
-                
-                <p>Total Interest</p>
-                <div class="outputFinal" id="totalInterest"></div>
-
-                <p>Total Payment</p>
-                <div class="outputFinal" id="totalPayment"></div>
-            </div>
-            
-            <!-- Save Records & Cear Records Section -->
-            <div class="row">
-                <!-- Existing form and output boxes here -->
-            
-                <!-- New Save Record button -->
-                <button class="save" id="save">Save Record</button>
-            
-                <!-- Saved Records Section -->
-                <div class="box records">
-                    <p>Saved Records</p>
-                    <div id="recordsList"></div>
-                </div>
-                <button class="clear-records" id="clearRecords">Clear Records</button>
-            </div>
-        </div>
+    <link rel="stylesheet" href="style.css" />
+    <script
+      src="https://kit.fontawesome.com/bc94aa2890.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="glow glow-1"></div>
+      <div class="glow glow-2"></div>
+      <div class="grid-overlay"></div>
     </div>
 
+    <main class="app-wrap">
+      <header class="app-header">
+        <span class="eyebrow">FINTECH UTILITY</span>
+        <h1>EMI Calculator</h1>
+        <p>Estimate monthly payments, interest breakdown, and save loan scenarios.</p>
+      </header>
 
+      <section class="calc-grid">
+        <!-- Input Panel -->
+        <div class="glass-card input-panel">
+          <!-- Loan Amount -->
+          <div class="field">
+            <div class="field-head">
+              <label for="amount">Loan Amount (₹)</label>
+              <span class="field-badge" id="amountBadge">₹5,00,000</span>
+            </div>
+            <input
+              type="number"
+              id="amount"
+              placeholder="Enter Loan Amount"
+              min="10000"
+              max="10000000"
+              value="500000"
+              class="input"
+            />
+            <input
+              type="range"
+              id="amountRange"
+              min="10000"
+              max="10000000"
+              step="10000"
+              value="500000"
+              class="slider"
+              aria-label="Loan amount slider"
+            />
+          </div>
+
+          <!-- Interest Rate -->
+          <div class="field">
+            <div class="field-head">
+              <label for="interest">Interest Rate (% p.a.)</label>
+              <span class="field-badge" id="interestBadge">9.5%</span>
+            </div>
+            <input
+              type="number"
+              id="interest"
+              placeholder="Enter Interest Rate"
+              min="0"
+              max="40"
+              step="0.1"
+              value="9.5"
+              class="input"
+            />
+            <input
+              type="range"
+              id="interestRange"
+              min="1"
+              max="30"
+              step="0.1"
+              value="9.5"
+              class="slider"
+              aria-label="Interest rate slider"
+            />
+          </div>
+
+          <!-- Loan Tenure -->
+          <div class="field">
+            <div class="field-head">
+              <label for="loanTenure">Loan Tenure</label>
+              <div class="tenure-toggle" role="radiogroup" aria-label="Tenure unit">
+                <input type="radio" name="tenureUnit" id="year" checked />
+                <label for="year">Yearly</label>
+                <input type="radio" name="tenureUnit" id="month" />
+                <label for="month">Monthly</label>
+              </div>
+            </div>
+            <input
+              type="number"
+              id="loanTenure"
+              placeholder="Enter Loan Duration"
+              min="1"
+              max="360"
+              value="5"
+              class="input"
+            />
+            <input
+              type="range"
+              id="tenureRange"
+              min="1"
+              max="30"
+              step="1"
+              value="5"
+              class="slider"
+              aria-label="Loan tenure slider"
+            />
+          </div>
+
+          <p id="errorMsg" class="error-msg hidden" role="alert"></p>
+
+          <div class="action-row">
+            <button type="button" class="btn-primary" id="calculate">
+              <i class="fa-solid fa-calculator"></i>
+              <span>Calculate</span>
+            </button>
+            <button type="button" class="btn-ghost" id="clear">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Output Panel -->
+        <div class="glass-card output-panel">
+          <div class="emi-hero">
+            <span class="output-label">MONTHLY EMI</span>
+            <div class="emi-value" id="emi">₹ 0</div>
+          </div>
+
+          <!-- Visual Principal vs Interest Bar -->
+          <div class="breakdown-wrap">
+            <div class="breakdown-bar" aria-hidden="true">
+              <div class="bar-principal" id="barPrincipal" style="width: 75%"></div>
+              <div class="bar-interest" id="barInterest" style="width: 25%"></div>
+            </div>
+            <div class="breakdown-legend">
+              <span>
+                <i class="dot dot-principal"></i>
+                Principal <strong id="principalPct">75%</strong>
+              </span>
+              <span>
+                <i class="dot dot-interest"></i>
+                Interest <strong id="interestPct">25%</strong>
+              </span>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-label">Principal Amount</span>
+              <strong id="principalAmount">₹ 0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Total Interest</span>
+              <strong id="totalInterest" class="accent-violet">₹ 0</strong>
+            </div>
+            <div class="stat-box stat-box--wide">
+              <span class="stat-label">Total Payment (Principal + Interest)</span>
+              <strong id="totalPayment">₹ 0</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn-save" id="save">
+            <i class="fa-solid fa-bookmark"></i>
+            <span>Save Record</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Saved Records Section -->
+      <section class="glass-card records-panel">
+        <div class="records-head">
+          <div>
+            <h2>Saved Records</h2>
+            <span class="records-sub" id="recordsCount">0 saved</span>
+          </div>
+          <button type="button" class="btn-danger-ghost" id="clearRecords">
+            <i class="fa-solid fa-trash-can"></i>
+            <span>Clear All</span>
+          </button>
+        </div>
+        <div id="recordsList" class="records-list"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <script src="./script.js"></script>
-</body>
+  </body>
 </html>
